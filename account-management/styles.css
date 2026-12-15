@@ -1,0 +1,18 @@
+.form-panel .notice { margin-bottom:1.2rem; }
+.form-panel .button { width:100%; text-align:center; }
+.account-audit-note { border-left-color:var(--cyan); }
+.video-slot.portrait-player {
+  width:min(100%, 350px);
+  aspect-ratio:9 / 16;
+  justify-self:center;
+}
+.portrait-player video {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#02070e;
+}
+@media(max-width:600px) {
+  .page-nav { max-width:68%; }
+  .page-nav a { text-align:right; }
+}
