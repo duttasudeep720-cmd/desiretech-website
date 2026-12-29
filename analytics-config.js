@@ -1,6 +1,6 @@
 /* Central analytics settings. Replace placeholder values before enabling a provider. */
 window.DESIRETECH_ANALYTICS_CONFIG = Object.freeze({
-  ga4MeasurementId: "G-XXXXXXXXXX",
+  ga4MeasurementId: "G-SKE479MGP8",
   clarityProjectId: "YOUR_CLARITY_PROJECT_ID",
   cloudflareToken: "YOUR_CLOUDFLARE_BEACON_TOKEN",
   consentStorageKey: "desiretech_analytics_consent",
