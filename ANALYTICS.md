@@ -24,6 +24,8 @@ On a new visit, the site displays an analytics choice. Nothing from GA4, Clarity
 
 All three providers are gated together so the consent choice applies consistently. Set real provider values only after the site's consent and privacy notices are ready for the intended use of those providers.
 
+The Cloudflare Web Analytics beacon uses Cloudflare's manual module script and is initialized at most once per page after consent. Keep Cloudflare automatic beacon injection disabled; edge injection would load outside this consent gate and could create a second beacon.
+
 ## Events and attribution
 
 The tracker sends these event names to GA4 after consent:

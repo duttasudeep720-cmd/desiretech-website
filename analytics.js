@@ -44,6 +44,20 @@
     Object.keys(attrs || {}).forEach(function (key) { script.setAttribute(key, attrs[key]); });
     document.head.appendChild(script);
   }
+  function loadCloudflareBeacon() {
+    if (!providerConfigured(config.cloudflareToken, "YOUR_CLOUDFLARE_BEACON_TOKEN")) return;
+    if (window.__desiretechCloudflareBeaconInitialized) return;
+    var existingBeacon = document.querySelector('script[src*="static.cloudflareinsights.com/beacon.min.js"], script[data-cf-beacon]');
+    if (existingBeacon) {
+      window.__desiretechCloudflareBeaconInitialized = true;
+      return;
+    }
+    window.__desiretechCloudflareBeaconInitialized = true;
+    loadScript("https://static.cloudflareinsights.com/beacon.min.js", {
+      type: "module",
+      "data-cf-beacon": JSON.stringify({ token: config.cloudflareToken })
+    });
+  }
   function enableProviders() {
     if (providerConfigured(config.ga4MeasurementId, "XXXXXXXXXX")) {
       window.dataLayer = window.dataLayer || [];
@@ -65,9 +79,7 @@
         d.head.appendChild(s);
       })(window, document, config.clarityProjectId);
     }
-    if (providerConfigured(config.cloudflareToken, "YOUR_CLOUDFLARE_BEACON_TOKEN")) {
-      loadScript("https://static.cloudflareinsights.com/beacon.min.js", { "data-cf-beacon": JSON.stringify({ token: config.cloudflareToken }) });
-    }
+    loadCloudflareBeacon();
   }
   function track(name, details) {
     if (consent !== "granted") return;
