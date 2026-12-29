@@ -4,7 +4,7 @@ This site uses a small, dependency-free JavaScript tracker. Provider settings li
 
 ## Configure providers
 
-Edit `analytics-config.js` and replace the placeholders:
+The example below uses placeholders for illustration only. Put the actual configured provider IDs and Cloudflare token in `analytics-config.js`. Never include real tokens or credentials in documentation examples.
 
 ```js
 window.DESIRETECH_ANALYTICS_CONFIG = Object.freeze({
@@ -16,7 +16,7 @@ window.DESIRETECH_ANALYTICS_CONFIG = Object.freeze({
 });
 ```
 
-The provider IDs and token are available in each provider's web property/project setup. Keep a provider's placeholder until its real ID or token is available; the tracker skips unconfigured providers. There are no npm packages, API keys, or paid dependencies to install. Cloudflare's beacon token is public client-side configuration, not a secret.
+The provider IDs and token are available in each provider's web property/project setup. Keep a provider's placeholder in `analytics-config.js` until its real ID or token is available; the tracker skips unconfigured providers. There are no npm packages, API keys, or paid dependencies to install. Cloudflare's beacon token is public client-side configuration, not a secret.
 
 ## Consent behavior
 

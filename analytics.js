@@ -5,16 +5,16 @@
   var consentKey = config.consentStorageKey || "desiretech_analytics_consent";
   var utmKey = config.utmStorageKey || "desiretech_utm_attribution";
   var utmNames = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
-  var consent = readStorage(localStorage, consentKey);
+  var consent = readStorage("localStorage", consentKey);
 
-  function readStorage(storage, key) {
-    try { return storage.getItem(key); } catch (_) { return null; }
+  function readStorage(storageName, key) {
+    try { return window[storageName].getItem(key); } catch (_) { return null; }
   }
-  function writeStorage(storage, key, value) {
-    try { storage.setItem(key, value); } catch (_) {}
+  function writeStorage(storageName, key, value) {
+    try { window[storageName].setItem(key, value); } catch (_) {}
   }
   function readAttribution() {
-    try { return JSON.parse(readStorage(sessionStorage, utmKey) || "{}"); } catch (_) { return {}; }
+    try { return JSON.parse(readStorage("sessionStorage", utmKey) || "{}"); } catch (_) { return {}; }
   }
   function captureAttribution() {
     var current = new URL(window.location.href);
@@ -27,7 +27,7 @@
     if (Object.keys(incoming).length) {
       if (!Object.keys(stored).length) incoming.landing_page = current.pathname;
       stored = Object.assign({}, stored, incoming);
-      writeStorage(sessionStorage, utmKey, JSON.stringify(stored));
+      writeStorage("sessionStorage", utmKey, JSON.stringify(stored));
     }
     return stored;
   }
@@ -117,7 +117,7 @@
       var button = event.target.closest("button[data-choice]");
       if (!button) return;
       consent = button.getAttribute("data-choice");
-      writeStorage(localStorage, consentKey, consent);
+      writeStorage("localStorage", consentKey, consent);
       panel.remove();
       if (consent === "granted") enableProviders();
     });
