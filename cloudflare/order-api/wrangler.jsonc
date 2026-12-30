@@ -24,6 +24,6 @@
   },
   "vars": {
     "ALLOWED_ORIGINS": "https://desire2tech.in,https://www.desire2tech.in",
-    "DATA_RETENTION_DAYS": "365"
+    "DATA_RETENTION_DAYS": "90"
   }
 }

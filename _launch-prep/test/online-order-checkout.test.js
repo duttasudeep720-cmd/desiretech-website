@@ -60,16 +60,18 @@ test("checkout requires a server-created Razorpay order and server-side payment 
   assert.match(script, /if \(serialized !== previousPayload\)[\s\S]*?idempotencyKey = crypto\.randomUUID\(\)/);
   assert.match(script, /"Idempotency-Key": idempotencyKey/);
   assert.match(script, /endpointUrl\.protocol !== "https:"/);
+  assert.match(script, /endpointUrl\.origin !== "https:\/\/api\.desire2tech\.in"/);
+  assert.doesNotMatch(script, /hostname\.endsWith\("\.workers\.dev"\)/);
 });
 
-test("static checkout keeps credentials blank and does not store customer details in browser storage", () => {
+test("Test Mode checkout uses only public credentials and does not store customer details in browser storage", () => {
   assert.doesNotMatch(script, /localStorage|sessionStorage|indexedDB/i);
   assert.match(script, /Secure Test Mode checkout is not configured/);
   assert.match(backendDoc, /Test Mode/);
   assert.match(html, /does not authorize recurring payments, automatic renewal or automatic debit/);
   assert.match(html, /one-time payment covers one month/);
-  assert.match(config, /window\.DESIRETECH_ORDER_API_URL = ""/);
-  assert.match(config, /window\.DESIRETECH_RAZORPAY_KEY_ID = ""/);
+  assert.match(config, /window\.DESIRETECH_ORDER_API_URL = "https:\/\/api\.desire2tech\.in"/);
+  assert.match(config, /window\.DESIRETECH_RAZORPAY_KEY_ID = "rzp_test_[A-Za-z0-9]+"/);
   assert.doesNotMatch(config, /rzp_live_|RAZORPAY_KEY_SECRET|WEBHOOK_SECRET/i);
 });
 

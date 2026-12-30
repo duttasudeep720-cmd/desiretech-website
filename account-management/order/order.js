@@ -83,7 +83,7 @@
     let endpointUrl;
     try { endpointUrl = new URL(window.DESIRETECH_ORDER_API_URL, window.location.href); }
     catch { status.textContent = "The order service is not configured correctly. Your details were not sent or saved."; return; }
-    if (endpointUrl.protocol !== "https:" || (endpointUrl.origin !== window.location.origin && !endpointUrl.hostname.endsWith(".workers.dev"))) {
+    if (endpointUrl.protocol !== "https:" || endpointUrl.origin !== "https://api.desire2tech.in") {
       status.textContent = "The order service must use an approved HTTPS endpoint. Your details were not sent or saved.";
       return;
     }

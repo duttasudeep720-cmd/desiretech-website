@@ -240,7 +240,7 @@ class FakeD1 {
 function env(db = new FakeD1(), extra = {}) {
   return {
     ORDERS_DB: db,
-    DATA_RETENTION_DAYS: "365",
+    DATA_RETENTION_DAYS: "90",
     ORDER_HASH_SECRET: "test-secret-0123456789-abcdefghijklmnopqrstuvwxyz",
     ALLOWED_ORIGINS: ORIGIN,
     RAZORPAY_MODE: "test",
@@ -775,16 +775,16 @@ test("webhook cannot overwrite a different payment already associated with an or
   assert.equal(db.webhookEvents.has("evt_conflict"), false);
 });
 
-test("scheduled cleanup applies 365-day order retention and separate cleanup windows", async () => {
+test("scheduled cleanup applies 90-day order retention and separate cleanup windows", async () => {
   const db = new FakeD1();
 
   await worker.scheduled({}, env(db));
 
   assert.equal(db.deleteStatements.length, 3);
 
-  // Orders: configured 365-day retention.
+  // Orders: configured 90-day retention.
   assert.match(db.deleteStatements[0].sql, /DELETE FROM orders/i);
-  assert.deepEqual(db.deleteStatements[0].values, ["-365 days"]);
+  assert.deepEqual(db.deleteStatements[0].values, ["-90 days"]);
 
   // Rate limits: one-hour cleanup.
   assert.match(
