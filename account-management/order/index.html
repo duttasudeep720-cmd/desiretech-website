@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../../catalog/styles.css">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="order.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
   <script src="order-config.js" defer></script>
   <script src="order-core.js" defer></script>
   <script src="order.js" defer></script>
@@ -73,19 +74,20 @@
         <section class="review-box" aria-labelledby="review-title">
           <h2 id="review-title">3. Review and consent</h2>
           <p>Your request is for <strong id="review-service">Myntra Account Management</strong> at <strong id="review-price">₹5,000/month</strong>.</p>
-          <label class="consent"><input id="consent" name="consent" type="checkbox" required><span>I confirm these details are correct and ask Desiretech to contact me about this service request. I understand submitting this request does not authorize recurring payments, automatic renewal or automatic debit. The final scope and applicable terms will be confirmed before engagement.</span></label>
+          <p class="privacy-consent-link">Please review the <a href="/privacy-policy/">Order Request Privacy Notice</a> before submitting.</p>
+          <label class="consent"><input id="consent" name="consent" type="checkbox" required><span>I confirm these details are correct and ask Desiretech to process this one-time payment for one month of the selected service through Razorpay Test Mode where enabled. I understand this does not authorize recurring payments, automatic renewal or automatic debit. The final scope and applicable terms will be confirmed before engagement.</span></label>
         </section>
 
         <div class="order-submit">
-          <button class="button" id="submit-order" type="submit">Submit order request</button>
-          <p id="submit-status" class="submit-status" role="status" aria-live="polite">Online order submission is not available yet. Your details will not be saved or sent until Desiretech deploys a secure order service.</p>
+          <button class="button" id="submit-order" type="submit">Continue to secure payment</button>
+          <p id="submit-status" class="submit-status" role="status" aria-live="polite">Secure Test Mode checkout is not configured yet. Your details were not sent or saved.</p>
         </div>
       </form>
     </div>
-    <p class="payment-note">No payment is collected on this page. If a secure order service accepts your request, Desiretech will contact you with the next steps and payment instructions. Your service will begin after confirmation of the engagement.</p>
+    <p class="payment-note">A one-time payment covers one month of the selected service. No subscription, automatic renewal or automatic debit is created. Service begins only after payment is verified and the engagement scope is confirmed. This checkout remains restricted to Razorpay Test Mode until separate live-launch approval.</p>
     <p class="order-back"><a href="../">← Back to monthly service pricing</a> <span>Questions? <a href="https://wa.me/918310747603?text=Hi%20Desiretech%2C%20I%20have%20a%20question%20about%20monthly%20account%20management%20pricing%20and%20scope.">Contact Desiretech on WhatsApp</a></span></p>
   </main>
 
-  <footer class="footer"><a href="/">Desiretech Seller Services</a><span>DESIRETECH SOLUTIONS PRIVATE LIMITED</span><a href="mailto:desiretech51@gmail.com">desiretech51@gmail.com</a></footer>
+  <footer class="footer"><a href="/">Desiretech Seller Services</a><span>DESIRETECH SOLUTIONS PRIVATE LIMITED</span><a href="/privacy-policy/">Privacy notice</a><a href="mailto:desiretech51@gmail.com">desiretech51@gmail.com</a></footer>
 </body>
 </html>

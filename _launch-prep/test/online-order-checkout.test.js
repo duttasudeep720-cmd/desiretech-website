@@ -11,6 +11,7 @@ const html = fs.readFileSync(path.join(root, "account-management/order/index.htm
 const script = fs.readFileSync(path.join(root, "account-management/order/order.js"), "utf8");
 const config = fs.readFileSync(path.join(root, "account-management/order/order-config.js"), "utf8");
 const backendDoc = fs.readFileSync(path.join(root, "docs/online-order-backend.md"), "utf8");
+const privacy = fs.readFileSync(path.join(root, "privacy-policy/index.html"), "utf8");
 
 test("all four allowlisted services have the confirmed monthly price and scope", () => {
   assert.deepEqual(Object.keys(core.services), ["myntra", "amazon", "flipkart", "meesho"]);
@@ -25,12 +26,12 @@ test("all four allowlisted services have the confirmed monthly price and scope",
 
 test("selection is allowlisted and displays the matching amount and service", () => {
   for (const service of Object.values(core.services)) {
-    assert.ok(html.includes(`${service.name} — ${service.display}/month`));
-    assert.ok(html.includes(`id=\"${service.marketplace.toLowerCase()}\"`) || html.includes(`value=\"${service.marketplace.toLowerCase()}\"`));
+    assert.ok(html.includes(service.name + " — " + service.display + "/month"));
+    assert.ok(html.includes('id="' + service.marketplace.toLowerCase() + '"') || html.includes('value="' + service.marketplace.toLowerCase() + '"'));
   }
   assert.match(script, /new URLSearchParams\(window\.location\.search\)\.get\("service"\)/);
-  assert.match(script, /Object\.hasOwn\(core\.services, serviceKey\)/);
-  assert.match(script, /serviceSelect\.value = supported \? serviceKey : "myntra"/);
+  assert.match(script, /Object\.hasOwn\(core\.services, key\)/);
+  assert.match(script, /serviceSelect\.value = supported \? key : "myntra"/);
   assert.match(script, /displayedAmount: core\.services\[data\.service\]\.amount/);
 });
 
@@ -47,33 +48,35 @@ test("required details, consent, Indian mobile numbers, and valid international 
   assert.equal(core.isValidPhone("98765 43210"), true);
 });
 
-test("only backend-confirmed requests show a server-created reference and pending status", () => {
-  assert.match(script, /if \(!response\.ok \|\| !result\.orderReference \|\| !\["Payment Pending", "Awaiting Payment Instructions"\]\.includes\(result\.status\)\)/);
-  assert.match(script, /Order reference: \$\{result\.orderReference\}/);
-  assert.doesNotMatch(script, /orderReference\s*[:=]\s*(?:crypto|Date|Math\.random)/);
-  assert.match(backendDoc, /server-generated-reference/);
-  assert.match(backendDoc, /enforce idempotency/i);
+test("checkout requires a server-created Razorpay order and server-side payment verification", () => {
+  assert.match(script, /order\.status !== "Payment Pending"/);
+  assert.match(script, /order\.razorpayOrderId/);
+  assert.match(script, /api\/payments\/verify/);
+  assert.match(script, /result\.status !== "Paid"/);
+  assert.match(script, /Do not pay again/);
+  assert.match(backendDoc, /server-side credentials/i);
+  assert.match(backendDoc, /captured/);
   assert.match(script, /if \(submitting\) return/);
-  assert.match(script, /if \(serializedBody !== previousPayload\)[\s\S]*?idempotencyKey = crypto\.randomUUID\(\)/);
+  assert.match(script, /if \(serialized !== previousPayload\)[\s\S]*?idempotencyKey = crypto\.randomUUID\(\)/);
   assert.match(script, /"Idempotency-Key": idempotencyKey/);
   assert.match(script, /endpointUrl\.protocol !== "https:"/);
 });
 
-test("static deployment does not store customer details or claim an unsubmitted request was received", () => {
+test("static checkout keeps credentials blank and does not store customer details in browser storage", () => {
   assert.doesNotMatch(script, /localStorage|sessionStorage|indexedDB/i);
-  assert.match(script, /Online order submission is not available yet\. Your details were not sent or saved/);
-  assert.match(backendDoc, /static Jekyll site to GitHub Pages/);
-  assert.match(backendDoc, /no deployed or configured order API, database, private server environment/);
-  assert.match(html, /No payment is collected on this page/);
+  assert.match(script, /Secure Test Mode checkout is not configured/);
+  assert.match(backendDoc, /Test Mode/);
   assert.match(html, /does not authorize recurring payments, automatic renewal or automatic debit/);
-  assert.doesNotMatch(`${html}\n${script}`, /razorpay|cashfree|payment-sdk|payment link|upi pin/i);
+  assert.match(html, /one-time payment covers one month/);
   assert.match(config, /window\.DESIRETECH_ORDER_API_URL = ""/);
+  assert.match(config, /window\.DESIRETECH_RAZORPAY_KEY_ID = ""/);
+  assert.doesNotMatch(config, /rzp_live_|RAZORPAY_KEY_SECRET|WEBHOOK_SECRET/i);
 });
 
 test("monthly fee terms, separate charges, and account-management-only scope are clear", () => {
   assert.match(html, /Prices shown are monthly service fees/);
   assert.match(html, /Any applicable taxes or third-party charges will be disclosed separately/);
-  assert.match(html, /Your service will begin after confirmation of the engagement/);
+  assert.match(html, /Service begins only after payment is verified/);
   assert.match(backendDoc, /does not authorize recurring payments|automatic renewal/i);
   for (const quoteService of ["Blinkit", "catalogue", "growth support"]) assert.match(backendDoc, new RegExp(quoteService, "i"));
 });
@@ -93,4 +96,19 @@ test("page has accessible responsive form, metadata, and valid internal destinat
     assert.ok(fs.existsSync(path.resolve(root, "account-management/order", target)), `${target} exists`);
   }
   assert.match(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8"), /https:\/\/desire2tech\.in\/account-management\/order\//);
+});
+
+test("order privacy notice is linked, scoped to checkout, and states the approved 90-day retention", () => {
+  assert.ok(html.includes('href="/privacy-policy/">Order Request Privacy Notice'));
+  assert.ok(html.includes('Please review the <a href="/privacy-policy/">Order Request Privacy Notice</a> before submitting.'));
+  assert.ok(privacy.includes('canonical" href="https://desire2tech.in/privacy-policy/"'));
+  assert.ok(privacy.includes("90 days from the server-created submission timestamp"));
+  assert.ok(privacy.includes("regardless of payment status"));
+  assert.ok(privacy.includes("Cloudflare D1"));
+  assert.ok(privacy.includes("one-time payment for one month"));
+  assert.ok(privacy.includes("restricted to Test Mode"));
+  assert.ok(backendDoc.includes("DATA_RETENTION_DAYS=90"));
+  assert.ok(backendDoc.includes("90-day retention period"));
+  assert.ok(fs.existsSync(path.join(root, "privacy-policy/index.html")));
+  assert.ok(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8").includes("https://desire2tech.in/privacy-policy/"));
 });
