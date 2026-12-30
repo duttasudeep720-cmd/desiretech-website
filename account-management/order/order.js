@@ -6,14 +6,15 @@
   const serviceSelect = document.getElementById("service");
   const status = document.getElementById("submit-status");
   const submitButton = document.getElementById("submit-order");
-  const fields = ["fullName", "businessName", "whatsapp", "email", "sellerStatus", "storeUrl", "requirements"];
+  const fields = ["fullName", "businessName", "whatsapp", "email", "sellerStatus", "storeUrl", "requirements", "companyWebsite"];
   let submitting = false;
   let previousPayload = "";
   let idempotencyKey = "";
 
   function updateService(serviceKey) {
-    const service = core.services[serviceKey] || core.services.myntra;
-    serviceSelect.value = core.services[serviceKey] ? serviceKey : "myntra";
+    const supported = Object.hasOwn(core.services, serviceKey);
+    const service = supported ? core.services[serviceKey] : core.services.myntra;
+    serviceSelect.value = supported ? serviceKey : "myntra";
     document.getElementById("service-marketplace").textContent = service.marketplace;
     document.getElementById("service-name").textContent = service.name;
     document.getElementById("service-price").textContent = service.display;
@@ -83,7 +84,8 @@
           storeUrl: data.storeUrl || null,
           requirements: data.requirements || null
         },
-        consent: { accepted: true, version: "order-request-v1" }
+        consent: { accepted: true, version: "order-request-v1" },
+        honeypot: data.companyWebsite
       };
       const serializedBody = JSON.stringify(requestBody);
       if (serializedBody !== previousPayload) {

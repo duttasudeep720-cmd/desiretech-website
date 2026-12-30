@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "desiretech-order-api",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "ORDERS_DB",
+      "database_name": "desiretech-orders",
+      "database_id": "CONFIGURE_AFTER_CREATING_D1_DATABASE",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 3 * * *"]
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://desire2tech.in,https://www.desire2tech.in"
+  }
+}

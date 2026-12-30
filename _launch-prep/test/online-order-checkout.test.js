@@ -9,6 +9,7 @@ const core = require("../../account-management/order/order-core.js");
 const root = path.resolve(__dirname, "../..");
 const html = fs.readFileSync(path.join(root, "account-management/order/index.html"), "utf8");
 const script = fs.readFileSync(path.join(root, "account-management/order/order.js"), "utf8");
+const config = fs.readFileSync(path.join(root, "account-management/order/order-config.js"), "utf8");
 const backendDoc = fs.readFileSync(path.join(root, "docs/online-order-backend.md"), "utf8");
 
 test("all four allowlisted services have the confirmed monthly price and scope", () => {
@@ -28,7 +29,8 @@ test("selection is allowlisted and displays the matching amount and service", ()
     assert.ok(html.includes(`id=\"${service.marketplace.toLowerCase()}\"`) || html.includes(`value=\"${service.marketplace.toLowerCase()}\"`));
   }
   assert.match(script, /new URLSearchParams\(window\.location\.search\)\.get\("service"\)/);
-  assert.match(script, /core\.services\[serviceKey\] \? serviceKey : "myntra"/);
+  assert.match(script, /Object\.hasOwn\(core\.services, serviceKey\)/);
+  assert.match(script, /serviceSelect\.value = supported \? serviceKey : "myntra"/);
   assert.match(script, /displayedAmount: core\.services\[data\.service\]\.amount/);
 });
 
@@ -61,10 +63,11 @@ test("static deployment does not store customer details or claim an unsubmitted 
   assert.doesNotMatch(script, /localStorage|sessionStorage|indexedDB/i);
   assert.match(script, /Online order submission is not available yet\. Your details were not sent or saved/);
   assert.match(backendDoc, /static Jekyll site to GitHub Pages/);
-  assert.match(backendDoc, /no order API, database, private server environment/);
+  assert.match(backendDoc, /no deployed or configured order API, database, private server environment/);
   assert.match(html, /No payment is collected on this page/);
   assert.match(html, /does not authorize recurring payments, automatic renewal or automatic debit/);
   assert.doesNotMatch(`${html}\n${script}`, /razorpay|cashfree|payment-sdk|payment link|upi pin/i);
+  assert.match(config, /window\.DESIRETECH_ORDER_API_URL = ""/);
 });
 
 test("monthly fee terms, separate charges, and account-management-only scope are clear", () => {

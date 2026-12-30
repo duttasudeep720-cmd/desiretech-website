@@ -42,6 +42,7 @@
 .order-confirmation { grid-column:1/-1; border-left:3px solid var(--cyan); }
 .order-confirmation h2 { color:#8ce5ff; }
 .order-confirmation p { margin:.7rem 0 0; color:var(--muted); }
+.order-honeypot { position:absolute !important; left:-10000px !important; width:1px; height:1px; overflow:hidden; }
 [hidden] { display:none !important; }
 @media(max-width:800px) { .order-layout { grid-template-columns:1fr; } }
 @media(max-width:560px) { .field-grid { grid-template-columns:1fr; } .field-wide { grid-column:auto; } .order-back { flex-direction:column; } .order-steps { justify-content:space-between; gap:.5rem; } .order-panel { padding:1.1rem; } }
