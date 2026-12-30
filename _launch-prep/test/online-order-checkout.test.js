@@ -76,7 +76,7 @@ test("static checkout keeps credentials blank and does not store customer detail
 test("monthly fee terms, separate charges, and account-management-only scope are clear", () => {
   assert.match(html, /Prices shown are monthly service fees/);
   assert.match(html, /Any applicable taxes or third-party charges will be disclosed separately/);
-  assert.match(html, /Your service will begin after confirmation of the engagement/);
+  assert.match(html, /Service begins only after payment is verified/);
   assert.match(backendDoc, /does not authorize recurring payments|automatic renewal/i);
   for (const quoteService of ["Blinkit", "catalogue", "growth support"]) assert.match(backendDoc, new RegExp(quoteService, "i"));
 });
