@@ -30,7 +30,7 @@ test("selection is allowlisted and displays the matching amount and service", ()
     assert.ok(html.includes(`id=\"${service.marketplace.toLowerCase()}\"`) || html.includes(`value=\"${service.marketplace.toLowerCase()}\"`));
   }
   assert.match(script, /new URLSearchParams\(window\.location\.search\)\.get\("service"\)/);
-  assert.match(script, /Object\.hasOwn\(core\.services, serviceKey\)/);
+  assert.match(script, /Object\\.hasOwn\\(core\\.services, key\\)/);
   assert.match(script, /serviceSelect\.value = supported \? serviceKey : "myntra"/);
   assert.match(script, /displayedAmount: core\.services\[data\.service\]\.amount/);
 });
@@ -104,7 +104,8 @@ test("order privacy notice is linked, scoped to checkout, and states the approve
   assert.ok(privacy.includes('canonical" href="https://desire2tech.in/privacy-policy/"'));
   assert.ok(privacy.includes("90 days from the date of submission"));
   assert.ok(privacy.includes("Cloudflare D1"));
-  assert.ok(privacy.includes("does not itself authorise a payment, recurring debit, automatic renewal or automatic charge"));
+  assert.ok(privacy.includes("one-time payment for one month"));
+  assert.ok(privacy.includes("restricted to Test Mode"));
   assert.ok(backendDoc.includes("DATA_RETENTION_DAYS=90"));
   assert.ok(backendDoc.includes("90-day retention period"));
   assert.ok(fs.existsSync(path.join(root, "privacy-policy/index.html")));
