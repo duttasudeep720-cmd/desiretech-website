@@ -96,14 +96,14 @@ test("page has accessible responsive form, metadata, and valid internal destinat
 });
 
 test("order privacy notice is linked, scoped to checkout, and states the approved 90-day retention", () => {
-  assert.match(html, /href="\\/privacy-policy\\/">Order Request Privacy Notice/);
-  assert.match(html, /I have read the <a href="\\/privacy-policy\\/">Order Request Privacy Notice<\\/a>/);
-  assert.match(privacy, /canonical" href="https:\\/\\/desire2tech\\.in\\/privacy-policy\\/"/);
-  assert.match(privacy, /90 days from the date of submission/);
-  assert.match(privacy, /Cloudflare D1/);
-  assert.match(privacy, /does not itself authorise a payment, recurring debit, automatic renewal or automatic charge/);
-  assert.match(backendDoc, /DATA_RETENTION_DAYS=90/);
-  assert.match(backendDoc, /90-day retention period/);
+  assert.ok(html.includes('href="/privacy-policy/">Order Request Privacy Notice'));
+  assert.ok(html.includes('Please review the <a href="/privacy-policy/">Order Request Privacy Notice</a> before submitting.'));
+  assert.ok(privacy.includes('canonical" href="https://desire2tech.in/privacy-policy/"'));
+  assert.ok(privacy.includes("90 days from the date of submission"));
+  assert.ok(privacy.includes("Cloudflare D1"));
+  assert.ok(privacy.includes("does not itself authorise a payment, recurring debit, automatic renewal or automatic charge"));
+  assert.ok(backendDoc.includes("DATA_RETENTION_DAYS=90"));
+  assert.ok(backendDoc.includes("90-day retention period"));
   assert.ok(fs.existsSync(path.join(root, "privacy-policy/index.html")));
-  assert.match(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8"), /https:\\/\\/desire2tech\\.in\\/privacy-policy\\//);
+  assert.ok(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8").includes("https://desire2tech.in/privacy-policy/"));
 });
