@@ -3,7 +3,14 @@
   "name": "desiretech-order-api",
   "main": "src/index.mjs",
   "compatibility_date": "2026-12-30",
-  "workers_dev": true,
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "api.desire2tech.in/*",
+      "zone_name": "desire2tech.in"
+    }
+  ],
   "d1_databases": [
     {
       "binding": "ORDERS_DB",
@@ -16,6 +23,7 @@
     "crons": ["0 3 * * *"]
   },
   "vars": {
-    "ALLOWED_ORIGINS": "https://desire2tech.in,https://www.desire2tech.in"
+    "ALLOWED_ORIGINS": "https://desire2tech.in,https://www.desire2tech.in",
+    "DATA_RETENTION_DAYS": "365"
   }
 }
