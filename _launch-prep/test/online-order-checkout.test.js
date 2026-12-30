@@ -102,7 +102,8 @@ test("order privacy notice is linked, scoped to checkout, and states the approve
   assert.ok(html.includes('href="/privacy-policy/">Order Request Privacy Notice'));
   assert.ok(html.includes('Please review the <a href="/privacy-policy/">Order Request Privacy Notice</a> before submitting.'));
   assert.ok(privacy.includes('canonical" href="https://desire2tech.in/privacy-policy/"'));
-  assert.ok(privacy.includes("90 days from the date of submission"));
+  assert.ok(privacy.includes("90 days from the server-created submission timestamp"));
+  assert.ok(privacy.includes("regardless of payment status"));
   assert.ok(privacy.includes("Cloudflare D1"));
   assert.ok(privacy.includes("one-time payment for one month"));
   assert.ok(privacy.includes("restricted to Test Mode"));
