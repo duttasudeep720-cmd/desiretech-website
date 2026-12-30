@@ -26,13 +26,13 @@ test("all four allowlisted services have the confirmed monthly price and scope",
 
 test("selection is allowlisted and displays the matching amount and service", () => {
   for (const service of Object.values(core.services)) {
-    assert.ok(html.includes(\`\${service.name} — \${service.display}/month\`));
-    assert.ok(html.includes(\`id=\"\${service.marketplace.toLowerCase()}\"\`) || html.includes(\`value=\"\${service.marketplace.toLowerCase()}\"\`));
+    assert.ok(html.includes(service.name + " — " + service.display + "/month"));
+    assert.ok(html.includes('id="' + service.marketplace.toLowerCase() + '"') || html.includes('value="' + service.marketplace.toLowerCase() + '"'));
   }
-  assert.match(script, /new URLSearchParams\\(window\\.location\\.search\\)\\.get\\(\"service\"\\)/);
-  assert.match(script, /Object\\.hasOwn\\(core\\.services, key\\)/);
-  assert.match(script, /serviceSelect\\.value = supported \\? key : \"myntra\"/);
-  assert.match(script, /displayedAmount: core\\.services\\[data\\.service\\]\\.amount/);
+  assert.match(script, /new URLSearchParams\(window\.location\.search\)\.get\("service"\)/);
+  assert.match(script, /Object\.hasOwn\(core\.services, key\)/);
+  assert.match(script, /serviceSelect\.value = supported \? key : "myntra"/);
+  assert.match(script, /displayedAmount: core\.services\[data\.service\]\.amount/);
 });
 
 test("required details, consent, Indian mobile numbers, and valid international numbers are checked", () => {
