@@ -12,7 +12,14 @@ class FakeD1 {
   deleteStatements = [];
   webhookEvents = new Set();
   prepare(sql) {
-    return { bind: (...values) => ({
+    return {
+  run: async () => {
+    if (sql.includes("DELETE FROM")) {
+      this.deleteStatements.push({ sql, values: [] });
+    }
+    return { success: true };
+  },
+  bind: (...values) => ({
       first: async () => {
         if (sql.includes("INSERT INTO order_rate_limits")) {
           const [hash] = values; const count = (this.rateCounts.get(hash) || 0) + 1;
