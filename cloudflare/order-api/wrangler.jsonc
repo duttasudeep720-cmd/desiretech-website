@@ -8,7 +8,7 @@
     {
       "binding": "ORDERS_DB",
       "database_name": "desiretech-orders",
-      "database_id": "CONFIGURE_AFTER_CREATING_D1_DATABASE",
+      "database_id": "27ebaf36-2ba3-4768-b77a-5808762e46ed",
       "migrations_dir": "migrations"
     }
   ],
