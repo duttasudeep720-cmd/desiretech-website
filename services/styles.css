@@ -110,6 +110,10 @@ h1 { max-width: 760px; margin-bottom: 1.3rem; font-size: clamp(3.1rem, 6.2vw, 5.
 .engagement { display: grid; gap: .12rem; margin: auto 0 1.25rem; padding-top: .9rem; border-top: 1px solid var(--line); }
 .engagement span { color: #77908a; font-size: .67rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .engagement strong { color: #d7e5e0; font-size: .85rem; font-weight: 650; }
+.engagement-price-list { display: grid; gap: .38rem; margin: 0 0 1.1rem; padding: 0; list-style: none; }
+.engagement-price-list li { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; padding-bottom: .28rem; border-bottom: 1px solid rgba(206,232,222,.08); font-size: .76rem; }
+.engagement-price-list li span { color: var(--muted); }
+.engagement-price-list li strong { color: var(--mint-bright); font-size: .76rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .card-actions { display: grid; gap: .68rem; }
 .text-link, .whatsapp-link { width: fit-content; font-size: .82rem; font-weight: 750; text-decoration: none; }
 .text-link { color: var(--text); }
