@@ -2,7 +2,7 @@
 
 ## Current deployment and behavior
 
-The website deploys as a static Jekyll site to GitHub Pages. The repository has no order API, database, private server environment, or approved order notification channel. Existing account audit enquiries go to Tally; other enquiries use WhatsApp. Neither is treated as an order database here.
+The website deploys as a static Jekyll site to GitHub Pages. There is no deployed or configured order API, database, private server environment, or approved order notification channel. A Worker and D1 implementation has since been added to the repository, but it remains inactive until the activation requirements below are met. Existing account audit enquiries go to Tally; other enquiries use WhatsApp. Neither is treated as an order database here.
 
 The order page validates its fields in the browser and shows the selected marketplace and monthly fee. Until a backend endpoint is configured, submitting valid details tells the visitor that the request was not sent or saved. It does not create an order reference, claim that an order was received, or retain the details in browser storage. The WhatsApp contact link remains available as an enquiry route.
 
@@ -37,3 +37,41 @@ There is currently no admin view, order inbox, storage, retention policy, or app
 No payment gateway, payment link, payment SDK, recurring charge, or automatic renewal is enabled or implied by this contract. Gateway work needs a separate approved phase.
 
 The four fixed-price account management options are the only services in this checkout. Myntra Seller Onboarding keeps its existing enquiry/payment-after-successful-onboarding model. Blinkit Brand Onboarding, Catalogue & Listing Optimization, and Marketplace Advertising & Growth Support remain request-a-quotation or consultation services through their existing pages.
+
+## Cloudflare Worker and D1 implementation
+
+The follow-up implementation is in `cloudflare/order-api/`. It uses a Worker endpoint on the provider's `workers.dev` hostname and a D1 database, so it does not need a custom DNS record or route. The Worker accepts only same-site origins listed in `ALLOWED_ORIGINS`, caps JSON bodies, validates the service and price on the server, rejects unexpected fields, applies a per-IP request limit, and handles duplicate retries with an idempotency key. It does not expose an order-list API. The operator views and updates records in the authenticated Cloudflare dashboard using the SQL below.
+
+### Activation requirements
+
+This repository has no Wrangler CLI, Cloudflare account context, D1 database ID, or chosen retention period. The Worker therefore is not deployed and cannot accept requests as committed. Keep `window.DESIRETECH_ORDER_API_URL` empty until all of these are done:
+
+1. Confirm the Cloudflare account is on Workers Free and create the D1 database `desiretech-orders`; do not upgrade or enter a paid plan. The code uses the free `workers.dev` hostname and makes no DNS changes.
+2. Apply `migrations/0001_initial.sql`, set the resulting database ID in `wrangler.jsonc`, and configure `DATA_RETENTION_DAYS` in the Worker environment. This value is deliberately required: without a valid retention choice, the Worker returns 503 and the scheduled daily cleanup does not delete or accept records.
+3. Generate an unpredictable secret of at least 32 characters and set it only as the Worker secret `ORDER_HASH_SECRET` (for example, with `wrangler secret put ORDER_HASH_SECRET`). It keys the stored IP and payload fingerprints. Do not commit or place it in the site config.
+4. Confirm who may read customer details in the Cloudflare dashboard and give only those operators the needed D1 permissions. Cloudflare account membership is the admin boundary; there is no public admin route.
+5. Publish a privacy notice that explains these fields, the purpose for collection, and the chosen retention period. Configure the site with the deployed HTTPS Worker URL by setting `window.DESIRETECH_ORDER_API_URL` in `account-management/order/order-config.js`. The URL is public configuration, not a secret. Then verify create, retry, validation, and scheduled deletion in a non-production test database before accepting customer orders.
+
+Cloudflare documents a Workers Free limit of 100,000 requests per day and D1 Free limits of 5 million rows read/day, 100,000 rows written/day, and 5 GB storage. Stay within those limits; do not upgrade to Workers Paid, which has a monthly minimum charge. [Workers limits](https://developers.cloudflare.com/workers/platform/limits/), [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/), [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/).
+
+### Manual order review
+
+In the D1 dashboard query tool, use an allowlisted query to review current orders:
+
+```sql
+SELECT order_reference, service, amount_inr, full_name, business_name,
+       whatsapp, email, seller_status, store_url, requirements,
+       consented_at, created_at, status
+FROM orders
+ORDER BY created_at DESC;
+```
+
+To update one order, replace the reference with the exact server-generated reference and choose one of the schema's allowed statuses. Record `Paid` only after separately verified evidence; the Worker itself never records a payment.
+
+```sql
+UPDATE orders
+SET status = 'Awaiting Payment Instructions'
+WHERE order_reference = 'DT-REPLACE-WITH-ORDER-REFERENCE';
+```
+
+The daily scheduled Worker deletes order rows after the configured retention period and removes stale hashed rate-limit entries. No automated email or WhatsApp messages are sent. Use the order reference to contact the customer manually through the supplied details.

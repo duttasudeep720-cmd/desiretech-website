@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../../catalog/styles.css">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="order.css">
+  <script src="order-config.js" defer></script>
   <script src="order-core.js" defer></script>
   <script src="order.js" defer></script>
 </head>
@@ -67,6 +68,7 @@
           <div class="field"><label for="store-url">Seller account or store URL <span>(optional)</span></label><input id="store-url" name="storeUrl" type="url" inputmode="url" maxlength="2048" placeholder="https://"></div>
           <div class="field field-wide"><label for="requirements">Business requirements <span>(optional)</span></label><textarea id="requirements" name="requirements" rows="4" maxlength="2000"></textarea></div>
         </div>
+        <div class="order-honeypot" aria-hidden="true"><label for="company-website">Leave this field blank</label><input id="company-website" name="companyWebsite" tabindex="-1" autocomplete="off"></div>
 
         <section class="review-box" aria-labelledby="review-title">
           <h2 id="review-title">3. Review and consent</h2>

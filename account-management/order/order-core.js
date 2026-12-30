@@ -26,7 +26,7 @@
     if (!String(fields.fullName || "").trim()) errors.fullName = "Enter your full name.";
     if (!String(fields.businessName || "").trim()) errors.businessName = "Enter your business or brand name.";
     if (!isValidPhone(fields.whatsapp)) errors.whatsapp = "Enter a valid mobile number, including country code if outside India.";
-    if (!services[fields.service]) errors.service = "Choose an available account management service.";
+    if (!Object.hasOwn(services, fields.service)) errors.service = "Choose an available account management service.";
     if (!fields.consent) errors.consent = "Accept the request and payment terms to continue.";
     return errors;
   }
