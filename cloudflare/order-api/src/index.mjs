@@ -211,6 +211,7 @@ async function handleOrderCreate(request, env, headers) {
 }
 
 async function handlePaymentVerify(request, env, headers) {
+  if (!(request.headers.get("Content-Type") || "").toLowerCase().includes("application/json")) return response({ error: "Content-Type must be application/json." }, 415, headers);
   if (!env.ORDERS_DB || !paymentConfig(env)) return response({ error: "Test payment verification is not configured." }, 503, headers);
   const body = await readLimitedBody(request, 8192);
   if (body.tooLarge) return response({ error: "Request is too large." }, 413, headers);
@@ -249,6 +250,7 @@ async function handlePaymentVerify(request, env, headers) {
 }
 
 async function handleWebhook(request, env) {
+  if (request.method !== "POST") return response({ error: "Not found." }, 404);
   if (!env.ORDERS_DB || !paymentConfig(env)) return response({ error: "Webhook is not configured." }, 503);
   const raw = await readLimitedBody(request, MAX_BODY_BYTES);
   if (raw.tooLarge) return response({ error: "Request is too large." }, 413);
@@ -261,7 +263,7 @@ async function handleWebhook(request, env) {
   try { event = JSON.parse(raw.text); } catch { return response({ error: "Invalid webhook body." }, 400); }
   if (event.event !== "order.paid") return response({ received: true }, 200);
   const payment = event.payload?.payment?.entity;
-  if (!payment || payment.status !== "captured" || !payment.order_id) return response({ error: "Payment is not captured." }, 400);
+  if (!payment || typeof payment.id !== "string" || !payment.id || payment.status !== "captured" || !payment.order_id) return response({ error: "Payment is not captured." }, 400);
   try {
     const order = await env.ORDERS_DB.prepare(`
       SELECT order_reference, amount_inr, status FROM orders WHERE razorpay_order_id = ? LIMIT 1
