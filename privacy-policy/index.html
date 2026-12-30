@@ -40,14 +40,14 @@
     <div class="privacy-note"><strong>Scope:</strong> This notice applies to information submitted through <a href="/account-management/order/">the online account management order request</a>. It does not describe every interaction with Desiretech or any future payment-processing service.</div>
 
     <h2>1. Information we collect</h2>
-    <p>When you submit an order request, we may collect your full name, business or brand name, WhatsApp/mobile number, optional email address, selected marketplace, seller-account status, optional seller-store URL, optional business requirements, selected service, applicable displayed fee, order reference, submission timestamp and consent record.</p>
+    <p>When you submit an order request, we may collect your full name, business or brand name, WhatsApp/mobile number, optional email address, selected marketplace, seller-account status, optional seller-store URL, optional business requirements, selected service, applicable displayed fee, order reference, submission timestamp and consent record. If Test Mode checkout is enabled, we also store the Razorpay order ID, payment ID, payment status and payment timestamp against the order reference.</p>
     <p>Please do not submit passwords, one-time passwords (OTPs), API secrets, marketplace login credentials, payment-card details, UPI PINs or bank credentials through this form.</p>
 
     <h2>2. Purposes for using the information</h2>
     <p>We use the submitted information to receive and process your service request, identify the selected service and displayed monthly fee, contact you about your requirements and next steps, provide payment instructions separately, maintain order records, prevent duplicate submissions and help protect the order service from abuse.</p>
 
     <h2>3. Storage and service providers</h2>
-    <p>When the order service is activated, order information is stored in a Cloudflare D1 database and processed through a Cloudflare Workers backend. Cloudflare provides infrastructure for this service and processes information as necessary to provide that infrastructure, subject to its applicable terms and privacy documentation.</p>
+    <p>When the order service is activated, order information is stored in a Cloudflare D1 database and processed through a Cloudflare Workers backend. Cloudflare provides infrastructure for this service. If checkout is enabled, Razorpay processes the payment interaction and payment credentials directly; Desiretech does not receive or store card numbers, UPI PINs, banking passwords or OTPs. We store payment references and status in D1. Cloudflare and Razorpay process information under their applicable terms and privacy documentation.</p>
     <p>We do not intentionally expose order details in public website files, page URLs or public order responses. Access to stored order records is intended to be limited to authorised operators.</p>
 
     <h2>4. Retention</h2>
@@ -65,7 +65,7 @@
     <p><strong>Email:</strong> <a href="mailto:desiretech51@gmail.com">desiretech51@gmail.com</a><br><strong>Website:</strong> <a href="https://desire2tech.in">https://desire2tech.in</a></p>
 
     <h2>8. Orders and payments</h2>
-    <p>Submitting an order request does not itself authorise a payment, recurring debit, automatic renewal or automatic charge. No payment is collected through the current order request page. Payment arrangements, if any, will be communicated separately and must be expressly agreed before an engagement begins.</p>
+    <p>Submitting an order request does not authorise recurring debit, automatic renewal or automatic charge. Where the checkout is enabled, it offers a one-time payment for one month of the selected account-management service through Razorpay. The current integration is restricted to Test Mode; test transactions are simulated and no real money is collected. A future Live Mode launch would require a separate review and an updated notice. We only mark an order paid after server-side signature verification and confirmation that Razorpay reports the payment as captured. No service is automatically activated by the payment callback.</p>
 
     <h2>9. Changes to this notice</h2>
     <p>We may update this notice if our order-processing practices change. The current version will be published on this page. Please review it before submitting an order request.</p>
