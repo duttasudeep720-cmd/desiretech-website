@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Review your monthly marketplace account management service and prepare an order request with Desiretech.">
+  <title>Account Management Order Request | Desiretech</title>
+  <link rel="canonical" href="https://desire2tech.in/account-management/order/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Account Management Order Request | Desiretech">
+  <meta property="og:description" content="Review monthly account management pricing, scope and order request details.">
+  <meta property="og:url" content="https://desire2tech.in/account-management/order/">
+  <link rel="icon" href="../../DESIRETECH.png" type="image/png">
+  <link rel="stylesheet" href="../../catalog/styles.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="order.css">
+  <script src="order-core.js" defer></script>
+  <script src="order.js" defer></script>
+</head>
+<body class="order-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <a class="brand" href="/" aria-label="Desiretech Seller Services home"><img src="../../catalog/desiretech-logo.png" alt="Desiretech Seller Services" width="106" height="90"></a>
+    <nav class="page-nav" aria-label="Order navigation"><a href="../">Account management</a><a href="../../services/">All services</a></nav>
+  </header>
+
+  <main id="main" class="order-main wrap">
+    <div class="order-heading">
+      <p class="eyebrow">Account management · order request</p>
+      <h1>Review your service request.</h1>
+      <p class="lede">Choose a marketplace, review the monthly fee and agreed-scope notes, then provide your business contact details.</p>
+    </div>
+
+    <ol class="order-steps" aria-label="Order request steps">
+      <li aria-current="step"><span>01</span>Service</li><li><span>02</span>Details</li><li><span>03</span>Review</li>
+    </ol>
+
+    <div class="order-layout">
+      <section class="order-panel" aria-labelledby="service-title">
+        <h2 id="service-title">1. Select an account management service</h2>
+        <label for="service">Marketplace service</label>
+        <select id="service" name="service" required>
+          <option value="myntra">Myntra Account Management — ₹5,000/month</option>
+          <option value="amazon">Amazon Account Management — ₹3,500/month</option>
+          <option value="flipkart">Flipkart Account Management — ₹3,500/month</option>
+          <option value="meesho">Meesho Account Management — ₹3,500/month</option>
+        </select>
+        <div class="selected-service" aria-live="polite">
+          <p class="eyebrow" id="service-marketplace">Myntra</p>
+          <h3 id="service-name">Myntra Account Management</h3>
+          <p class="order-price"><span id="service-price">₹5,000</span><span>/month</span></p>
+          <p id="service-scope">Ongoing support for agreed catalogue, account operations and coordination needs after seller onboarding.</p>
+        </div>
+        <p class="order-terms">Prices shown are monthly service fees. Final scope, responsibilities, working arrangements and applicable terms will be confirmed before the engagement begins. Any applicable taxes or third-party charges will be disclosed separately where relevant.</p>
+      </section>
+
+      <form class="order-panel order-form" id="order-form" novalidate>
+        <h2>2. Your business details</h2>
+        <p class="form-intro">Do not enter passwords, OTPs, API secrets or marketplace login credentials.</p>
+        <div class="field-grid">
+          <div class="field"><label for="full-name">Full name <span>(required)</span></label><input id="full-name" name="fullName" autocomplete="name" maxlength="120" required></div>
+          <div class="field"><label for="business-name">Business or brand name <span>(required)</span></label><input id="business-name" name="businessName" autocomplete="organization" maxlength="160" required></div>
+          <div class="field"><label for="whatsapp">WhatsApp number <span>(required)</span></label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" aria-describedby="whatsapp-help" required><small id="whatsapp-help">Include the country code for numbers outside India.</small></div>
+          <div class="field"><label for="email">Email address <span>(optional)</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254"></div>
+          <div class="field"><label for="seller-status">Current seller status</label><select id="seller-status" name="sellerStatus"><option value="">Select if you wish</option><option>Already selling</option><option>Registered, not yet selling</option><option>Not yet registered</option><option>Prefer to discuss</option></select></div>
+          <div class="field"><label for="store-url">Seller account or store URL <span>(optional)</span></label><input id="store-url" name="storeUrl" type="url" inputmode="url" maxlength="2048" placeholder="https://"></div>
+          <div class="field field-wide"><label for="requirements">Business requirements <span>(optional)</span></label><textarea id="requirements" name="requirements" rows="4" maxlength="2000"></textarea></div>
+        </div>
+
+        <section class="review-box" aria-labelledby="review-title">
+          <h2 id="review-title">3. Review and consent</h2>
+          <p>Your request is for <strong id="review-service">Myntra Account Management</strong> at <strong id="review-price">₹5,000/month</strong>.</p>
+          <label class="consent"><input id="consent" name="consent" type="checkbox" required><span>I confirm these details are correct and ask Desiretech to contact me about this service request. I understand submitting this request does not authorize recurring payments, automatic renewal or automatic debit. The final scope and applicable terms will be confirmed before engagement.</span></label>
+        </section>
+
+        <div class="order-submit">
+          <button class="button" id="submit-order" type="submit">Submit order request</button>
+          <p id="submit-status" class="submit-status" role="status" aria-live="polite">Online order submission is not available yet. Your details will not be saved or sent until Desiretech deploys a secure order service.</p>
+        </div>
+      </form>
+    </div>
+    <p class="payment-note">No payment is collected on this page. If a secure order service accepts your request, Desiretech will contact you with the next steps and payment instructions. Your service will begin after confirmation of the engagement.</p>
+    <p class="order-back"><a href="../">← Back to monthly service pricing</a> <span>Questions? <a href="https://wa.me/918310747603?text=Hi%20Desiretech%2C%20I%20have%20a%20question%20about%20monthly%20account%20management%20pricing%20and%20scope.">Contact Desiretech on WhatsApp</a></span></p>
+  </main>
+
+  <footer class="footer"><a href="/">Desiretech Seller Services</a><span>DESIRETECH SOLUTIONS PRIVATE LIMITED</span><a href="mailto:desiretech51@gmail.com">desiretech51@gmail.com</a></footer>
+</body>
+</html>

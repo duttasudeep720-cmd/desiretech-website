@@ -31,6 +31,11 @@
 <priority>0.8</priority>
 </url>
 <url>
+<loc>https://desire2tech.in/account-management/order/</loc>
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
+<url>
 <loc>https://desire2tech.in/myntra-seller-services/</loc>
 <changefreq>monthly</changefreq>
 <priority>0.85</priority>
