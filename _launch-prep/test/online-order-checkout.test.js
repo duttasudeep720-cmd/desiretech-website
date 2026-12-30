@@ -75,6 +75,14 @@ test("Test Mode checkout uses only public credentials and does not store custome
   assert.doesNotMatch(config, /rzp_live_|RAZORPAY_KEY_SECRET|WEBHOOK_SECRET/i);
 });
 
+test("Test Mode config is cache-versioned and runs before the checkout client", () => {
+  assert.match(html, /<script src="order-config\.js\?v=75cfbee" defer><\/script>/);
+  assert.ok(html.indexOf("order-config.js?v=75cfbee") < html.indexOf("src=\"order.js\""));
+  assert.ok(html.indexOf("order-core.js") < html.indexOf("src=\"order.js\""));
+  assert.match(config, /window\.DESIRETECH_ORDER_API_URL = "https:\/\/api\.desire2tech\.in"/);
+  assert.match(config, /window\.DESIRETECH_RAZORPAY_KEY_ID = "rzp_test_UILCBsKn6ZwFDo"/);
+});
+
 test("monthly fee terms, separate charges, and account-management-only scope are clear", () => {
   assert.match(html, /Prices shown are monthly service fees/);
   assert.match(html, /Any applicable taxes or third-party charges will be disclosed separately/);
