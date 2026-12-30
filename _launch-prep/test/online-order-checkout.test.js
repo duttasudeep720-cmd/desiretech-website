@@ -10,7 +10,8 @@ const root = path.resolve(__dirname, "../..");
 const html = fs.readFileSync(path.join(root, "account-management/order/index.html"), "utf8");
 const script = fs.readFileSync(path.join(root, "account-management/order/order.js"), "utf8");
 const config = fs.readFileSync(path.join(root, "account-management/order/order-config.js"), "utf8");
-const backendDoc = fs.readFileSync(path.join(root, "docs/online-order-backend.md"), "utf8");\nconst privacy = fs.readFileSync(path.join(root, "privacy-policy/index.html"), "utf8");
+const backendDoc = fs.readFileSync(path.join(root, "docs/online-order-backend.md"), "utf8");
+const privacy = fs.readFileSync(path.join(root, "privacy-policy/index.html"), "utf8");
 
 test("all four allowlisted services have the confirmed monthly price and scope", () => {
   assert.deepEqual(Object.keys(core.services), ["myntra", "amazon", "flipkart", "meesho"]);
