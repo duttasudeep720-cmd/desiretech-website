@@ -48,27 +48,29 @@ test("required details, consent, Indian mobile numbers, and valid international 
   assert.equal(core.isValidPhone("98765 43210"), true);
 });
 
-test("only backend-confirmed requests show a server-created reference and pending status", () => {
-  assert.match(script, /if \(!response\.ok \|\| !result\.orderReference \|\| !\["Payment Pending", "Awaiting Payment Instructions"\]\.includes\(result\.status\)\)/);
-  assert.match(script, /Order reference: \$\{result\.orderReference\}/);
-  assert.doesNotMatch(script, /orderReference\s*[:=]\s*(?:crypto|Date|Math\.random)/);
-  assert.match(backendDoc, /server-generated-reference/);
-  assert.match(backendDoc, /enforce idempotency/i);
+test("checkout requires a server-created Razorpay order and server-side payment verification", () => {
+  assert.match(script, /order\.status !== "Payment Pending"/);
+  assert.match(script, /order\.razorpayOrderId/);
+  assert.match(script, /api\/payments\/verify/);
+  assert.match(script, /result\.status !== "Paid"/);
+  assert.match(script, /Do not pay again/);
+  assert.match(backendDoc, /server-side credentials/i);
+  assert.match(backendDoc, /captured/);
   assert.match(script, /if \(submitting\) return/);
-  assert.match(script, /if \(serializedBody !== previousPayload\)[\s\S]*?idempotencyKey = crypto\.randomUUID\(\)/);
+  assert.match(script, /if \(serialized !== previousPayload\)[\s\S]*?idempotencyKey = crypto\.randomUUID\(\)/);
   assert.match(script, /"Idempotency-Key": idempotencyKey/);
   assert.match(script, /endpointUrl\.protocol !== "https:"/);
 });
 
-test("static deployment does not store customer details or claim an unsubmitted request was received", () => {
+test("static checkout keeps credentials blank and does not store customer details in browser storage", () => {
   assert.doesNotMatch(script, /localStorage|sessionStorage|indexedDB/i);
-  assert.match(script, /Online order submission is not available yet\. Your details were not sent or saved/);
-  assert.match(backendDoc, /static Jekyll site to GitHub Pages/);
-  assert.match(backendDoc, /no deployed or configured order API, database, private server environment/);
-  assert.match(html, /No payment is collected on this page/);
+  assert.match(script, /Secure Test Mode checkout is not configured/);
+  assert.match(backendDoc, /Test Mode/);
   assert.match(html, /does not authorize recurring payments, automatic renewal or automatic debit/);
-  assert.doesNotMatch(`${html}\n${script}`, /razorpay|cashfree|payment-sdk|payment link|upi pin/i);
+  assert.match(html, /one-time payment covers one month/);
   assert.match(config, /window\.DESIRETECH_ORDER_API_URL = ""/);
+  assert.match(config, /window\.DESIRETECH_RAZORPAY_KEY_ID = ""/);
+  assert.doesNotMatch(config, /rzp_live_|RAZORPAY_KEY_SECRET|WEBHOOK_SECRET/i);
 });
 
 test("monthly fee terms, separate charges, and account-management-only scope are clear", () => {
