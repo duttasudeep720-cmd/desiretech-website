@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, "../..");
 const html = fs.readFileSync(path.join(root, "account-management/order/index.html"), "utf8");
 const script = fs.readFileSync(path.join(root, "account-management/order/order.js"), "utf8");
 const config = fs.readFileSync(path.join(root, "account-management/order/order-config.js"), "utf8");
-const backendDoc = fs.readFileSync(path.join(root, "docs/online-order-backend.md"), "utf8");
+const backendDoc = fs.readFileSync(path.join(root, "docs/online-order-backend.md"), "utf8");\nconst privacy = fs.readFileSync(path.join(root, "privacy-policy/index.html"), "utf8");
 
 test("all four allowlisted services have the confirmed monthly price and scope", () => {
   assert.deepEqual(Object.keys(core.services), ["myntra", "amazon", "flipkart", "meesho"]);
@@ -93,4 +93,17 @@ test("page has accessible responsive form, metadata, and valid internal destinat
     assert.ok(fs.existsSync(path.resolve(root, "account-management/order", target)), `${target} exists`);
   }
   assert.match(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8"), /https:\/\/desire2tech\.in\/account-management\/order\//);
+});
+
+test("order privacy notice is linked, scoped to checkout, and states the approved 90-day retention", () => {
+  assert.match(html, /href="\\/privacy-policy\\/">Order Request Privacy Notice/);
+  assert.match(html, /I have read the <a href="\\/privacy-policy\\/">Order Request Privacy Notice<\\/a>/);
+  assert.match(privacy, /canonical" href="https:\\/\\/desire2tech\\.in\\/privacy-policy\\/"/);
+  assert.match(privacy, /90 days from the date of submission/);
+  assert.match(privacy, /Cloudflare D1/);
+  assert.match(privacy, /does not itself authorise a payment, recurring debit, automatic renewal or automatic charge/);
+  assert.match(backendDoc, /DATA_RETENTION_DAYS=90/);
+  assert.match(backendDoc, /90-day retention period/);
+  assert.ok(fs.existsSync(path.join(root, "privacy-policy/index.html")));
+  assert.match(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8"), /https:\\/\\/desire2tech\\.in\\/privacy-policy\\//);
 });
