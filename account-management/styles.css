@@ -82,6 +82,9 @@
   color:#061522;
 }
 .pricing-cta span { color:#17303d; }
+.pricing-card .order-cta { margin-bottom:.7rem; background:rgba(69,200,245,.08); color:#ccefff; }
+.pricing-card .order-cta:hover,
+.pricing-card .order-cta:focus-visible { color:#061522; }
 .pricing-terms {
   margin:1.25rem 0 0;
   padding:1rem 1.1rem;
