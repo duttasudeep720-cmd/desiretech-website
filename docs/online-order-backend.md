@@ -75,4 +75,10 @@ WHERE order_reference = 'DT-REPLACE-WITH-ORDER-REFERENCE';
 ```
 
 The daily scheduled Worker deletes order rows after the configured retention period and removes stale hashed rate-limit entries. No automated email or WhatsApp messages are sent. Use the order reference to contact the customer manually through the supplied details.
-\n\n### Approved retention and privacy notice\n\nDesiretech has selected a **90-day retention period** for order records, measured from the server-created submission timestamp. `DATA_RETENTION_DAYS` must be configured as `90` in the Worker environment before deployment. The scheduled daily cleanup deletes records older than the configured period, irrespective of order status; operators must therefore export or otherwise handle any records that need to be retained for a separate lawful purpose before expiry. Do not extend retention informally or silently.\n\nThe customer-facing order privacy notice is maintained at `privacy-policy/index.html` and linked from the order-form consent text. It is a draft for review in this PR; it is not live until the website change is merged and deployed. Confirm the final notice and contact details before activating the Worker.\n
+
+
+### Approved retention and privacy notice
+
+Desiretech has selected a **90-day retention period** for order records, measured from the server-created submission timestamp. `DATA_RETENTION_DAYS` must be configured as `90` in the Worker environment before deployment. The scheduled daily cleanup deletes records older than the configured period, irrespective of order status; operators must therefore export or otherwise handle any records that need to be retained for a separate lawful purpose before expiry. Do not extend retention informally or silently.
+
+The customer-facing order privacy notice is maintained at `privacy-policy/index.html` and linked from the order-form consent text. It is a draft for review in this PR; it is not live until the website change is merged and deployed. Confirm the final notice and contact details before activating the Worker.
